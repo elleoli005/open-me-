@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>open me 💌</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:,">
+<style>
+  body {
+    background: white;
+    font-family: "Courier New", monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+
+  .box {
+    border: 4px solid black;
+    padding: 30px;
+    background: white;
+    text-align: center;
+    box-shadow: 10px 10px 0 black;
+    width: 440px;
+  }
+
+  button {
+    margin: 10px;
+    padding: 10px 22px;
+    font-family: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    background: black;
+    color: white;
+    transition: transform 0.2s, background 0.2s;
+  }
+
+  button:hover {
+    background: #ff0055;
+    transform: scale(1.1);
+  }
+
+  #game {
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+<!-- OPEN ME SCREEN -->
+<div class="box" id="cover">
+  <p><strong>open me 💌</strong></p>
+  <button onclick="startGame()">OPEN</button>
+</div>
+
+<!-- GAME -->
+<div class="box" id="game">
+  <p id="text">
+    hey hanie :)) i want to ask you something..<br>
+    do you want to know what it is?
+  </p>
+  <div id="buttons">
+    <button onclick="yes()">YES</button>
+    <button onclick="no()">NO</button>
+  </div>
+</div>
+
+<script>
+  let stage = 1;
+
+  function startGame() {
+    document.getElementById("cover").style.display = "none";
+    document.getElementById("game").style.display = "block";
+  }
+
+  function yes() {
+    const text = document.getElementById("text");
+    const buttons = document.getElementById("buttons");
+
+    if (stage === 1) {
+      stage = 2;
+      text.innerHTML =
+        "remember when i said i wanted to ask you something<br>and i would only ask that when it hits jan 15?";
+    }
+
+    else if (stage === 2) {
+      stage = 3;
+      text.innerHTML = "well..";
+      buttons.innerHTML = `<button onclick="yes()">NEXT</button>`;
+    }
+
+    else if (stage === 3) {
+      stage = 4;
+      text.innerHTML = "do you want to be my girlfriend hanie?";
+      buttons.innerHTML = `
+        <button onclick="yes()">YES</button>
+        <button onclick="no()">NO</button>
+      `;
+    }
+
+    else if (stage === 4) {
+      stage = 5;
+      text.innerHTML = "<strong>YAAAAAAAAYYYY 💖</strong>";
+      buttons.innerHTML = `<button onclick="yes()">NEXT</button>`;
+    }
+
+    else if (stage === 5) {
+      stage = 6;
+      text.innerHTML =
+        "thank you for choosing me, i will forever love and cherish you my precious hanie.<br><br>" +
+        "or should i say my girlfriend? heh";
+      buttons.innerHTML = `<button onclick="yes()">NEXT</button>`;
+    }
+
+    else if (stage === 6) {
+      text.innerHTML = "i love you my pretty girl (>w<)";
+      buttons.style.display = "none";
+    }
+  }
+
+  function no() {
+    const text = document.getElementById("text");
+    const buttons = document.getElementById("buttons");
+
+    if (stage < 4) {
+      text.innerHTML =
+        "i'm afraid that's not an option..<br>would you like to go back?";
+      buttons.innerHTML = `
+        <button onclick="yes()">YES</button>
+        <button onclick="no()">NO</button>
+      `;
+    }
+
+    else if (stage === 4) {
+      text.innerHTML = "aww shucks< maybe next time?";
+      buttons.style.display = "none";
+    }
+  }
+</script>
+
+</body>
+</html>
